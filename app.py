@@ -1413,26 +1413,26 @@ with wrapper:
                             use_container_width=True,
                         )
 
-                with st.expander("🗑️ Hapus Data Responden (Database Lokal)"):
-                    opsi_hapus = [
-                        f"{r['kode_unik']} · {r.get('nama', '-')} ({r.get('waktu', '-')})"
-                        for r in filtered_rows
-                    ]
-                    pilihan_hapus = st.multiselect(
-                        "Pilih data yang ingin dihapus:",
-                        options=opsi_hapus,
-                        placeholder="Pilih satu atau lebih kode responden...",
-                    )
-                    h_col1, h_col2 = st.columns(2)
-                    with h_col1:
-                        if st.button("🗑️ Hapus Data Terpilih", type="secondary", use_container_width=True, disabled=not pilihan_hapus):
-                            kode_terpilih = [p.split(" · ")[0] for p in pilihan_hapus]
-                            jml = hapus_skrining(kode_terpilih)
-                            st.success(f"{jml} data berhasil dihapus.")
-                            st.rerun()
-                    with h_col2:
-                        konfirmasi_semua = st.checkbox("Saya yakin ingin menghapus SEMUA data lokal")
-                        if st.button("⚠️ Kosongkan Semua Data", type="primary", use_container_width=True, disabled=not konfirmasi_semua):
-                            jml = hapus_semua_skrining()
-                            st.success(f"Seluruh {jml} data lokal berhasil dikosongkan.")
-                            st.rerun()
+                    with st.expander("🗑️ Hapus Data Responden (Database Lokal)"):
+                        opsi_hapus = [
+                            f"{r['kode_unik']} · {r.get('nama', '-')} ({r.get('waktu', '-')})"
+                            for r in filtered_rows
+                        ]
+                        pilihan_hapus = st.multiselect(
+                            "Pilih data yang ingin dihapus:",
+                            options=opsi_hapus,
+                            placeholder="Pilih satu atau lebih kode responden...",
+                        )
+                        h_col1, h_col2 = st.columns(2)
+                        with h_col1:
+                            if st.button("🗑️ Hapus Data Terpilih", type="secondary", use_container_width=True, disabled=not pilihan_hapus):
+                                kode_terpilih = [p.split(" · ")[0] for p in pilihan_hapus]
+                                jml = hapus_skrining(kode_terpilih)
+                                st.success(f"{jml} data berhasil dihapus.")
+                                st.rerun()
+                        with h_col2:
+                            konfirmasi_semua = st.checkbox("Saya yakin ingin menghapus SEMUA data lokal")
+                            if st.button("⚠️ Kosongkan Semua Data", type="primary", use_container_width=True, disabled=not konfirmasi_semua):
+                                jml = hapus_semua_skrining()
+                                st.success(f"Seluruh {jml} data lokal berhasil dikosongkan.")
+                                st.rerun()
